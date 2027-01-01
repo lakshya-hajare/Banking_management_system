@@ -110,13 +110,16 @@ def accView():
     print("_______________________________________________")
     print("Please enter the details to view the Money details")
     Accno = int(input("Enter the Account number of the Customer whose amount is to be viewed: "))
+
     sql = (
-        "SELECT account.Accno, account.Name, account.Age, account.Occup, "
-        "account.Address, account.Mob, account.Aadharno, account.amt, "
-        "account.AccType, SUM(amt.Amtdeposite), amt.month "
-        "FROM account INNER JOIN amt ON account.Accno = amt.Accno "
-        "WHERE account.Accno = %s"
-    )
+            "SELECT account.Accno, account.Name, account.Age, account.Occup, "
+            "account.Address, account.Mob, account.Aadharno, account.amt, "
+            "account.AccType, SUM(amt.Amtdeposite), amt.month "
+            "FROM ACCOUNT "
+            "JOIN amt ON ACCOUNT.Accno = amt.Accno "
+            "WHERE ACCOUNT.Accno = %s "
+            "GROUP BY ACCOUNT.Accno, amt.month"
+        )
     MY.execute(sql, (Accno,))
     res = MY.fetchall()
     for x in res:
